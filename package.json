@@ -1,0 +1,40 @@
+{
+  "name": "limy-music-project",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Limy — Desktop music player for macOS and Windows, built with Tauri 2, React, TypeScript, Rust, and SQLite",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "tsc -b && vite build",
+    "lint": "tsc --noEmit",
+    "test:audio": "node scripts/test-pitch-worklet.mjs",
+    "test:audio-engine": "node --test scripts/test-audio-engine.mjs",
+    "test:durations": "node --test scripts/test-track-durations.mjs",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
+  },
+  "dependencies": {
+    "@iconify-json/mingcute": "^1.2.10",
+    "@iconify-json/solar": "^1.2.18",
+    "@iconify/react": "^6.0.4",
+    "@tauri-apps/api": "^2.12.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "signalsmith-stretch": "^1.3.2"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.6",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.5"
+  }
+}

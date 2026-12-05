@@ -1,0 +1,85 @@
+.effects-popover {
+  --effects-matte: rgb(0 0 0 / 6%);
+  --effects-hover: rgb(0 0 0 / 10%);
+  --effects-tick: rgb(0 0 0 / 24%);
+  width: min(352px, calc(100vw - 24px));
+  padding: 16px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme='dark'] .effects-popover {
+  --effects-matte: rgb(255 255 255 / 9%);
+  --effects-hover: rgb(255 255 255 / 14%);
+  --effects-tick: rgb(255 255 255 / 24%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .effects-popover {
+    --effects-matte: rgb(255 255 255 / 9%);
+    --effects-hover: rgb(255 255 255 / 14%);
+    --effects-tick: rgb(255 255 255 / 24%);
+  }
+}
+
+.effects-presets {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+.effects-presets button, .effects-steppers button {
+  background: var(--effects-matte);
+  color: inherit;
+  font-weight: 650;
+  transition: transform 150ms ease-out, background-color 150ms ease-out;
+}
+.effects-presets button { height: 29px; border-radius: 8px; font-size: 12.5px; }
+.effects-presets button[aria-pressed='true'] { color: var(--cta-ink); background: var(--cta-bg); }
+.effects-presets button[aria-pressed='false']:hover, .effects-steppers button:hover:enabled { background: var(--effects-hover); }
+.effects-presets button:active, .effects-steppers button:active:enabled { transform: scale(.95); }
+.effects-section { margin-top: 17px; }
+.effects-section h3 { font-size: 15.5px; line-height: 20px; font-weight: 700; }
+.effects-ruler {
+  position: relative;
+  margin: 7px 0 10px;
+  height: 38px;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.effects-pointer, .effects-center, .effects-ticks { position: absolute; pointer-events: none; }
+.effects-pointer { left: 50%; top: 0; width: 14px; height: 10px; color: #7e7e84; transform: translateX(-50%); }
+.effects-ticks {
+  inset: auto 0 0;
+  height: 22px;
+  overflow: hidden;
+  /* Reserve the center slot while its neighboring bars travel beneath the pointer. */
+  mask-image: linear-gradient(to right, transparent 0%, black 16%, black 84%, transparent 100%),
+    linear-gradient(to right, black calc(50% - 4.25px), transparent calc(50% - 4.25px), transparent calc(50% + 4.25px), black calc(50% + 4.25px));
+  mask-composite: intersect;
+}
+.effects-strip {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  gap: 5.5px;
+  transform: translate3d(-50%, 0, 0);
+  will-change: transform;
+}
+.effects-strip i, .effects-center { display: block; width: 3px; height: 22px; border-radius: 999px; }
+.effects-strip i { background: var(--effects-tick); }
+.effects-center { bottom: 0; left: 50%; transform: translateX(-50%); background: var(--text-primary); }
+.effects-steppers { display: flex; align-items: center; justify-content: space-between; }
+.effects-steppers button { width: 48px; height: 36px; border-radius: 10px; font-size: 22px; line-height: 1; font-weight: 500; }
+.effects-steppers button:disabled { opacity: .5; }
+.effects-steppers .effects-value { width: auto; min-width: 88px; padding: 0 10px; font-size: 15.5px; font-weight: 700; }
+.effects-options { margin-top: 20px; display: grid; gap: 15px; }
+.effects-option { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.effects-option strong, .effects-option small { display: block; }
+.effects-option strong { font-size: 14px; font-weight: 600; }
+.effects-option small { font-size: 12px; line-height: 1.4; color: var(--text-secondary); }
+.effects-option button { flex: none; width: 40px; height: 23px; padding: 3px; border-radius: 15px; background: var(--toggle-off); }
+.effects-option button[aria-checked='true'] { background: var(--toggle-on); }
+.effects-option button span { display: block; width: 17px; height: 17px; border-radius: 50%; background: var(--toggle-thumb); transition: transform 180ms ease-out; }
+.effects-option button[aria-checked='true'] span { transform: translateX(17px); }

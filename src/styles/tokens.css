@@ -1,0 +1,578 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   LIMY NATIVE DESKTOP TOKENS — LIQUID GLASS, PURE #060608 & TONAL LIGHT MODE
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --ambient-rgb: 112, 115, 128;
+  --ambient-secondary-rgb: 82, 86, 98;
+
+  /* Light Mode (Subtle #F7F7F9 -> #FFFFFF tonal shift with zero harsh seam) */
+  --bg-canvas: #ffffff;
+  --bg-sidebar: #f7f7f9;
+  --bg-section-panel: rgba(0, 0, 0, 0.026);
+  --bg-elevated: #f6f6f9;
+  --bg-popover: rgba(248, 248, 252, 0.88);
+  --bg-modal: #ffffff;
+  --bg-modal-sidebar: #f3f3f6;
+  --bg-card: #f5f5f8;
+  --bg-pill: rgba(0, 0, 0, 0.055);
+  --bg-pill-hover: rgba(0, 0, 0, 0.095);
+  --bg-hover: rgba(0, 0, 0, 0.045);
+  --bg-utility-hover: rgba(128, 128, 128, 0.12);
+  --bg-active-row: rgba(0, 0, 0, 0.065);
+  --bg-input: #efeff4;
+  --bg-player: rgba(249, 249, 252, 0.84);
+  --bg-backdrop: rgba(0, 0, 0, 0.4);
+
+  --glass-bg: rgba(248, 248, 252, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --glass-recessed: rgba(0, 0, 0, 0.055);
+  --glass-recessed-hover: rgba(0, 0, 0, 0.09);
+  --glass-recessed-border: rgba(0, 0, 0, 0.06);
+
+  --popover-pill: rgba(0, 0, 0, 0.055);
+  --popover-pill-hover: rgba(0, 0, 0, 0.095);
+  --popover-track: rgba(0, 0, 0, 0.13);
+  --tick-major: #1c1c21;
+  --tick-minor: #7c7c88;
+
+  --text-primary: #111113;
+  --text-secondary: #6e6e73;
+  --text-muted: #92929a;
+  --nav-inactive: #7a7a82;
+  --nav-hover: #1d1d20;
+
+  --border-subtle: rgba(0, 0, 0, 0.07);
+  --border-popover: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.18);
+  --artwork-ring: rgba(0, 0, 0, 0.075);
+
+  --cta-bg: #111113;
+  --cta-ink: #ffffff;
+  --toggle-off: rgba(0, 0, 0, 0.15);
+  --toggle-on: #111113;
+  --toggle-thumb: #ffffff;
+
+  --scrollbar-thumb: rgba(0, 0, 0, 0.2);
+  --scrollbar-track: transparent;
+  --shadow-elevated: 0 16px 42px rgba(0, 0, 0, 0.12);
+  --shadow-popover: 0 20px 50px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg-canvas: #060608;
+    --bg-sidebar: transparent;
+    --bg-section-panel: rgba(255, 255, 255, 0.03);
+    --bg-elevated: #111115;
+    --bg-popover: rgba(20, 20, 24, 0.88);
+    --bg-modal: #111115;
+    --bg-modal-sidebar: #0b0b0e;
+    --bg-card: #151519;
+    --bg-pill: rgba(255, 255, 255, 0.07);
+    --bg-pill-hover: rgba(255, 255, 255, 0.12);
+    --bg-hover: rgba(255, 255, 255, 0.055);
+    --bg-utility-hover: rgba(128, 128, 128, 0.12);
+    --bg-active-row: rgba(255, 255, 255, 0.07);
+    --bg-input: #18181e;
+    --bg-player: rgba(12, 12, 15, 0.78);
+    --bg-backdrop: rgba(0, 0, 0, 0.62);
+
+    --glass-bg: rgba(18, 18, 22, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --glass-recessed: rgba(255, 255, 255, 0.075);
+    --glass-recessed-hover: rgba(255, 255, 255, 0.13);
+    --glass-recessed-border: rgba(255, 255, 255, 0.09);
+
+    --popover-pill: rgba(255, 255, 255, 0.075);
+    --popover-pill-hover: rgba(255, 255, 255, 0.13);
+    --popover-track: rgba(255, 255, 255, 0.16);
+    --tick-major: #f2f2f7;
+    --tick-minor: #8a8a98;
+
+    --text-primary: #ffffff;
+    --text-secondary: #8e8e93;
+    --text-muted: #66666d;
+    --nav-inactive: #7a7a82;
+    --nav-hover: #e5e5ea;
+
+    --border-subtle: rgba(255, 255, 255, 0.065);
+    --border-popover: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --artwork-ring: rgba(255, 255, 255, 0.075);
+
+    --cta-bg: #ffffff;
+    --cta-ink: #060608;
+    --toggle-off: rgba(255, 255, 255, 0.16);
+    --toggle-on: #ffffff;
+    --toggle-thumb: #060608;
+
+    --scrollbar-thumb: rgba(255, 255, 255, 0.2);
+    --scrollbar-track: transparent;
+    --shadow-elevated: 0 24px 64px rgba(0, 0, 0, 0.78);
+    --shadow-popover: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']),
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: #060608;
+  --bg-sidebar: transparent;
+  --bg-section-panel: rgba(255, 255, 255, 0.03);
+  --bg-elevated: #111115;
+  --bg-popover: rgba(20, 20, 24, 0.88);
+  --bg-modal: #111115;
+  --bg-modal-sidebar: #0b0b0e;
+  --bg-card: #151519;
+  --bg-pill: rgba(255, 255, 255, 0.07);
+  --bg-pill-hover: rgba(255, 255, 255, 0.12);
+  --bg-hover: rgba(255, 255, 255, 0.055);
+  --bg-utility-hover: rgba(128, 128, 128, 0.12);
+  --bg-active-row: rgba(255, 255, 255, 0.07);
+  --bg-input: #18181e;
+  --bg-player: rgba(12, 12, 15, 0.78);
+  --bg-backdrop: rgba(0, 0, 0, 0.62);
+
+  --glass-bg: rgba(20, 20, 24, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --glass-recessed: rgba(255, 255, 255, 0.075);
+  --glass-recessed-hover: rgba(255, 255, 255, 0.13);
+  --glass-recessed-border: rgba(255, 255, 255, 0.09);
+
+  --popover-pill: rgba(255, 255, 255, 0.075);
+  --popover-pill-hover: rgba(255, 255, 255, 0.13);
+  --popover-track: rgba(255, 255, 255, 0.16);
+  --tick-major: #f2f2f7;
+  --tick-minor: #8a8a98;
+
+  --text-primary: #ffffff;
+  --text-secondary: #8e8e93;
+  --text-muted: #66666d;
+  --nav-inactive: #7a7a82;
+  --nav-hover: #e5e5ea;
+
+  --border-subtle: rgba(255, 255, 255, 0.065);
+  --border-popover: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --artwork-ring: rgba(255, 255, 255, 0.075);
+
+  --cta-bg: #ffffff;
+  --cta-ink: #060608;
+  --toggle-off: rgba(255, 255, 255, 0.16);
+  --toggle-on: #ffffff;
+  --toggle-thumb: #060608;
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.2);
+  --scrollbar-track: transparent;
+  --shadow-elevated: 0 24px 64px rgba(0, 0, 0, 0.78);
+  --shadow-popover: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']),
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   BASE RESET & TYPOGRAPHY
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.theme-ready body,
+html.theme-ready aside,
+html.theme-ready header,
+html.theme-ready footer,
+html.theme-ready .theme-surface {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+h1,
+h2,
+h3,
+.heading-tight {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+button {
+  font-weight: 700;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.chrome-no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.limy-titlebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 44px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+.limy-titlebar-drag-region {
+  position: absolute;
+  /* Keep the sidebar logo clickable beneath the transparent titlebar. */
+  inset: 0 0 0 68px;
+  pointer-events: auto;
+}
+.limy-window-controls {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-pill);
+  pointer-events: auto;
+}
+.limy-content-shell {
+  padding-top: 44px;
+}
+.limy-window-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.limy-window-button:hover,
+.limy-window-button:focus-visible {
+  color: var(--text-primary);
+  background: var(--bg-pill-hover);
+}
+.limy-window-close:hover { background: #d93644; color: white; }
+.limy-page-heading {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 12px 28px 14px;
+}
+.limy-page-heading h1 {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 22px;
+  line-height: 28px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drag-grip {
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.drag-grip:active {
+  cursor: grabbing;
+}
+
+.track-row-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 62px;
+}
+
+/* ==========================================================================
+   TRUE MACOS LIQUID GLASS SURFACE MATERIAL (LINER AESTHETIC)
+   ========================================================================== */
+
+.limy-liquid-glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(44px) saturate(190%);
+  -webkit-backdrop-filter: blur(44px) saturate(190%);
+}
+
+:root[data-theme='light'] .limy-liquid-glass {
+  backdrop-filter: blur(44px) saturate(180%);
+  -webkit-backdrop-filter: blur(44px) saturate(180%);
+}
+
+/* Subtle localized ambient glow tint inside glass corner derived from active artwork */
+.limy-liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 210px at 14% 12%,
+    rgba(var(--ambient-rgb), 0.18) 0%,
+    rgba(var(--ambient-secondary-rgb), 0.06) 52%,
+    transparent 78%
+  );
+  z-index: 0;
+}
+
+.limy-liquid-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   PURE #060608 CANVAS & SEAMLESS TRANSLUCENT GLASS PLAYER BAR
+   ========================================================================== */
+
+.limy-main-canvas {
+  background-color: var(--bg-canvas);
+}
+
+.limy-main-canvas[data-view='home'] {
+  background-image: radial-gradient(
+    circle 520px at 7% -3%,
+    rgba(var(--ambient-rgb), 0.14) 0%,
+    rgba(var(--ambient-rgb), 0.035) 48%,
+    transparent 74%
+  );
+}
+
+.limy-docked-player {
+  background: var(--bg-player);
+  isolation: isolate;
+}
+
+.limy-player-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(var(--ambient-rgb), .13), rgba(var(--ambient-rgb), .035) 65%, transparent);
+}
+
+.limy-docked-seek {
+  --seek-progress: 0;
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 100%;
+  height: 14px;
+  z-index: 20;
+  cursor: pointer;
+  touch-action: none;
+}
+.limy-docked-seek[aria-disabled='true'] { cursor: default; }
+.limy-docked-seek-track {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: rgba(255,255,255,.14);
+  transition: height 140ms ease;
+}
+.limy-docked-seek-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(var(--seek-progress));
+  transform-origin: left;
+}
+.limy-docked-seek-thumb {
+  position: absolute;
+  top: 8.25px;
+  left: clamp(5px, calc(var(--seek-progress) * 100%), calc(100% - 5px));
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 120ms ease;
+  pointer-events: none;
+}
+.limy-docked-seek:not([aria-disabled='true']):is(:hover, :focus-visible, [data-dragging='true']) .limy-docked-seek-track { height: 4.5px; }
+.limy-docked-seek:not([aria-disabled='true']):is(:hover, :focus-visible, [data-dragging='true']) .limy-docked-seek-thumb { opacity: 1; }
+.limy-docked-seek:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+
+@keyframes artShimmer {
+  0% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+.limy-art-shimmer {
+  background: rgba(255, 255, 255, 0.05);
+  animation: artShimmer 1.6s ease-in-out infinite;
+}
+
+:root[data-theme='light'] .limy-art-shimmer {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.playlist-breathing-hero {
+  background: var(--bg-canvas);
+}
+
+.smart-card-liked,
+.library-cover.smart-card-liked {
+  background: linear-gradient(180deg, #131E33 0%, #1F3150 100%);
+}
+
+.smart-card-cached,
+.library-cover.smart-card-cached {
+  background: linear-gradient(180deg, #1A1A20 0%, #26262F 100%);
+}
+
+/* ==========================================================================
+   GPU POPOVER SPRING, BORDERLESS RULER EDGE FADE, AND LYRICS MASKS
+   ========================================================================== */
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.955);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.popover-spring-in {
+  will-change: transform, opacity;
+  animation: popoverIn 195ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ruler-edge-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 16%,
+    black 84%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 16%,
+    black 84%,
+    transparent 100%
+  );
+}
+
+.lyrics-viewport-mask {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 12%,
+    #000 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 12%,
+    #000 86%,
+    transparent 100%
+  );
+}
+
+/* ==========================================================================
+   SCROLLBARS & NATIVE DIALOGS
+   ========================================================================== */
+
+.limy-scroll {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.limy-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.limy-scroll::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+.limy-scroll::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+dialog.limy-dialog {
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--border-popover);
+  background: var(--bg-modal);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-elevated);
+}
+
+dialog.limy-dialog[open] {
+  display: flex;
+}
+
+dialog.limy-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.limy-dialog::backdrop {
+  background: var(--bg-backdrop);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

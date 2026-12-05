@@ -1,0 +1,45 @@
+# Dependencies and build output
+node_modules/
+dist/
+target/
+src-tauri/target/
+src-tauri/gen/schemas/
+*.tsbuildinfo
+coverage/
+
+# Local tools and downloaded binaries
+.bin/
+src-tauri/binaries/
+yt-dlp
+yt-dlp.exe
+ffmpeg
+ffmpeg.exe
+ffprobe
+ffprobe.exe
+
+# Runtime data and secrets
+*.db
+*.db-*
+*.sqlite*
+.env*
+audio_cache/
+image_cache/
+audio-cache/
+image-cache/
+/local-cache/
+/cache/
+
+# Tool caches and logs
+.cache/
+.vite/
+*.log
+.idea/
+
+# OS metadata
+.DS_Store
+._*
+.AppleDouble/
+.LSOverride
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/

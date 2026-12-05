@@ -1,0 +1,109 @@
+name: Release Limy
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing version tag to build (for example, v1.0.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate the release tag
+        id: tag
+        env:
+          RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        shell: bash
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
+            echo 'Expected an existing version tag such as v1.0.0.' >&2
+            exit 1
+          fi
+          git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}" >/dev/null
+          git checkout --detach "refs/tags/$RELEASE_TAG"
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+          import tomllib
+
+          package = json.loads(pathlib.Path('package.json').read_text())['version']
+          tauri = json.loads(pathlib.Path('src-tauri/tauri.conf.json').read_text())['version']
+          cargo = tomllib.loads(pathlib.Path('src-tauri/Cargo.toml').read_text())['package']['version']
+          expected = os.environ['RELEASE_TAG'][1:]
+          if not package == tauri == cargo == expected:
+              raise SystemExit(f'Version mismatch: tag={expected}, npm={package}, Tauri={tauri}, Cargo={cargo}')
+          PY
+          printf 'tag=%s\n' "$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: prepare
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            target: aarch64-apple-darwin
+            bundles: app,dmg
+          - platform: windows-latest
+            target: x86_64-pc-windows-msvc
+            bundles: nsis,msi
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ needs.prepare.outputs.tag }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Check audio behavior
+        run: |
+          npm run test:audio
+          npm run test:audio-engine
+          npm run test:durations
+      - name: Check the native backend
+        run: cargo test --manifest-path src-tauri/Cargo.toml --target ${{ matrix.target }} --lib
+      - name: Build and upload release bundles
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: Limy v__VERSION__
+          releaseBody: |
+            Limy for macOS (Apple Silicon) and Windows (x64).
+            Download the DMG or app archive for macOS, or an NSIS/MSI installer for Windows.
+            These builds are unsigned. Install a current yt-dlp separately for fallback stream resolution.
+          releaseDraft: false
+          prerelease: false
+          includeUpdaterJson: false
+          args: --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}

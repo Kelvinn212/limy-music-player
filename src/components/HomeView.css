@@ -1,0 +1,50 @@
+.limy-main-canvas[data-view='home'] .limy-route-content { overflow: hidden; }
+.limy-home {
+  height: 100%;
+  min-height: 0;
+  padding: 2px 28px 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.limy-home-listening { flex: none; }
+.limy-home-heading { margin-bottom: 8px; flex: none; }
+.limy-home-heading h2 { font-size: 21px; }
+.limy-home-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 2px; }
+.limy-home-jump { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.limy-home-shelf {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 6px;
+  container-type: size;
+}
+.limy-home-card { width: clamp(104px, calc(100cqh - 48px), 185px); }
+.limy-home-card:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -2px; border-radius: 12px; }
+@media (min-width: 900px) and (max-height: 740px) {
+  .limy-home { gap: 10px; padding-bottom: 12px; }
+  .limy-home-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 4px; }
+  .limy-home-heading h2 { font-size: 19px; }
+}
+@media (min-width: 900px) and (max-height: 680px) {
+  .limy-home-rows > .track-row-cv { padding-top: 4px; padding-bottom: 4px; }
+  .limy-home-row-artwork { width: 40px; height: 40px; }
+}
+/* Very small windows retain the complete library of recommendations by scrolling. */
+@media (max-height: 619px), (max-width: 899px) {
+  .limy-main-canvas[data-view='home'] .limy-route-content { overflow-y: auto; }
+  .limy-home { height: auto; min-height: 100%; overflow: visible; gap: 22px; }
+  .limy-home-jump { flex: none; }
+  .limy-home-shelf { container-type: normal; flex: none; }
+  .limy-home-card { width: clamp(140px, 19vh, 185px); }
+}
+@media (max-width: 670px) {
+  .limy-home { padding-left: 16px; padding-right: 16px; }
+  .limy-home-rows { grid-template-columns: minmax(0, 1fr); }
+}
